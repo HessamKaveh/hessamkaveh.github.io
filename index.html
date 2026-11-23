@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hessam Kaveh · Trustworthy perception for robots</title>
+<meta name="description" content="Hessam Kaveh, Research Fellow at the Italian Institute of Technology (IIT). Computer vision for robotics: when can a robot trust what its perception model says?">
+<meta property="og:title" content="Hessam Kaveh · Trustworthy perception for robots">
+<meta property="og:description" content="Small studies on when robot perception models can be trusted, and when they quietly fail.">
+<meta property="og:image" content="https://hessamkaveh.github.io/img/pose-safety-margins.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--fg:#1f2328;--muted:#59636e;--line:#d1d9e0;--card:#f6f8fa;--acc:#0969da;--fig:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--muted:#9198a1;--line:#30363d;--card:#151b23;--acc:#4493f8;--fig:#ffffff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
+header{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.role{color:var(--muted);font-size:18px;margin:0 0 24px}
+.lead{font-size:clamp(18px,2.4vw,22px);max-width:760px;margin:0 0 28px}
+.lead em{font-style:normal;background:linear-gradient(transparent 62%,rgba(9,105,218,.22) 0)}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.links a{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;color:var(--fg)}
+.links a:hover{border-color:var(--acc);color:var(--acc);text-decoration:none}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;color:var(--fg)}
+.card:hover{border-color:var(--acc);text-decoration:none}
+.card .img{aspect-ratio:16/9;overflow:hidden;padding:8px;background:var(--fig);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.card .img img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.card .body{padding:16px 18px 18px}
+.card h3{font-size:18px;line-height:1.3;margin:0 0 6px}
+.card .meta{font-size:13px;color:var(--muted);margin:0 0 10px}
+.card .ans{font-size:14.5px;margin:0}
+.card .ans b{font-weight:600}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+@media (max-width:760px){.feature{grid-template-columns:1fr}}
+.feature img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.feature h3{font-size:22px;margin:0 0 8px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:16px 0}
+.stats div{font-size:13px;color:var(--muted)}.stats b{display:block;font-size:24px;color:var(--fg)}
+ul.pubs{list-style:none;padding:0;margin:0}
+ul.pubs li{padding:12px 0;border-top:1px solid var(--line)}ul.pubs li:first-child{border-top:0}
+ul.pubs .t{font-weight:600}ul.pubs .v{color:var(--muted);font-size:14.5px}
+.small{color:var(--muted);font-size:14.5px}
+.repro{display:flex;flex-wrap:wrap;gap:8px}
+.repro a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14.5px;color:var(--fg)}
+footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Hessam Kaveh</h1>
+  <p class="role">Research Fellow · Italian Institute of Technology (IIT) · Italy</p>
+  <p class="lead">I work on computer vision for robotics. Most of my projects ask one question, not “can I train model X” but <em>when can a robot (or a clinician) trust what the model says, and when does it quietly fail?</em></p>
+  <nav class="links">
+    <a href="https://github.com/HessamKaveh">GitHub</a>
+    <a href="https://scholar.google.com/citations?user=YE8Qk2gAAAAJ">Google Scholar</a>
+    <a href="https://www.linkedin.com/in/hessam-kaveh/">LinkedIn</a>
+  </nav>
+</header>
+
+<main>
+<section class="wrap">
+  <h2>Robotics</h2>
+  <div class="feature">
+    <a href="https://github.com/HessamKaveh/6d-pose-screw-detection"><img src="img/6d-pose-screw-detection.jpg" alt="Detected screws with estimated 6D pose axes on RGB-D scenes" loading="lazy"></a>
+    <div>
+      <h3><a href="https://github.com/HessamKaveh/6d-pose-screw-detection">screwpose: model-free screw detection and 6D pose</a></h3>
+      <p>YOLO11 detection lifted to a full 6D pose from a registered depth map, with no CAD model and no scene-specific calibration. Built for bin-picking with a stereo camera.</p>
+      <div class="stats">
+        <div><b>0.37 mm</b>median position error</div>
+        <div><b>96 %</b>within 5 mm / 5°</div>
+        <div><b>0.948</b>detection mAP@0.5</div>
+      </div>
+      <p class="small">At IIT I also build ROS 2 perception for UR5e and UR15 arms with a ZED 2i camera: hand-eye calibration and screw detection and tracking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Research questions</h2>
+  <div class="grid">
+    <a class="card" href="https://github.com/HessamKaveh/pose-safety-margins">
+      <div class="img"><img src="img/pose-safety-margins.jpg" alt="Conformal safety discs around human keypoints" loading="lazy"></div>
+      <div class="body"><h3>How close can a robot get to a person?</h3><p class="meta">Conformal prediction · human pose · COCO</p>
+      <p class="ans">Per-joint 90 % discs leave <b>half of all people</b> with a joint outside. A whole-body score restores the guarantee, but motion blur breaks it (52–86 % coverage).</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/caries-xai">
+      <div class="img"><img src="img/caries-xai.jpg" alt="Saliency maps compared with expert caries outlines" loading="lazy"></div>
+      <div class="body"><h3>Which explanations of a dental AI model can be trusted?</h3><p class="meta">Explainable AI · medical imaging · AlphaDent</p>
+      <p class="ans">Integrated Gradients agrees best with expert lesion masks (<b>71 %</b> pointing game vs Grad-CAM 55 %). Random instead of per-patient splits inflate AUROC by 3 points.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/3d-pointcloud-classification">
+      <div class="img"><img src="img/3d-pointcloud-classification.jpg" alt="CAD point clouds vs simulated depth-camera scans" loading="lazy"></div>
+      <div class="body"><h3>Does a point-cloud classifier survive a real depth camera?</h3><p class="meta">PointNet · DGCNN · ModelNet40 vs simulated RGB-D</p>
+      <p class="ans">No: <b>92 % → 16 %</b> from CAD models to realistic scans. Training on simulated scans brings it back to 80 %.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/segmentation-risk-control">
+      <div class="img"><img src="img/segmentation-risk-control.jpg" alt="Risk-controlled segmentation masks" loading="lazy"></div>
+      <div class="body"><h3>Can a segmentation mask come with a guarantee?</h3><p class="meta">Conformal risk control · DeepLabV3 · PASCAL VOC</p>
+      <p class="ans">Yes on clean images (missed object pixels <b>28 % → 10 %</b>), but small objects stay under-covered and motion blur breaks it.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/few-shot-open-set">
+      <div class="img"><img src="img/few-shot-open-set.jpg" alt="Open-set few-shot results" loading="lazy"></div>
+      <div class="body"><h3>Can a few-shot classifier say “I don’t know”?</h3><p class="meta">Prototypical networks · open-set · CIFAR-100</p>
+      <p class="ans">Barely: keeping 95 % of taught objects, <b>at least 59 %</b> of never-taught objects are still accepted.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/simclr-contrastive-learning">
+      <div class="img"><img src="img/simclr-contrastive-learning.jpg" alt="Label efficiency and corruption robustness curves" loading="lazy"></div>
+      <div class="body"><h3>Does self-supervision make vision robust, or just label-efficient?</h3><p class="meta">SimCLR · CIFAR-10 · camera corruptions</p>
+      <p class="ans">Only label-efficient. Camera corruptions in the SimCLR augmentations match supervised robustness with <b>10× fewer labels</b>.</p></div>
+    </a>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Publications</h2>
+  <ul class="pubs">
+    <li><div class="t">Advancing civil infrastructure with digital twins: a review of applications and challenges</div><div class="v">H. Kaveh, R. Alhajj · Journal of Civil Engineering and Management 31(8), 2025</div></li>
+    <li><div class="t">Recent advances in crack detection technologies for structures: a survey of 2022–2023 literature</div><div class="v">H. Kaveh, R. Alhajj · Frontiers in Built Environment 10, 2024</div></li>
+    <li><div class="t">Employing vision transformers for crack detection and health monitoring of concrete structures</div><div class="v">H. Kaveh, R. Alhajj · International Journal of Reliability and Safety 20(2), 2026</div></li>
+    <li><div class="t">Toxic language and threat detection in social media</div><div class="v">N. J. Tofighi, H. Kaveh, et al. · ICSAI 2025</div></li>
+  </ul>
+  <p class="small">Full list on <a href="https://scholar.google.com/citations?user=YE8Qk2gAAAAJ">Google Scholar</a>.</p>
+</section>
+
+<section class="wrap">
+  <h2>Other projects</h2>
+  <p class="small" style="margin-top:0">Diabetes risk in NHANES, women vs men (Elastic Net, XGBoost, SHAP; R), and reproductions trained on real benchmarks:</p>
+  <div class="repro">
+    <a href="https://github.com/HessamKaveh/nhanes-sex-ml">NHANES diabetes · R</a>
+    <a href="https://github.com/HessamKaveh/object-tracking-sort">Multi-object tracking · MOT17</a>
+    <a href="https://github.com/HessamKaveh/optical-flow-estimation">Optical flow · FlyingChairs → KITTI</a>
+    <a href="https://github.com/HessamKaveh/human-pose-estimation">Human pose · COCO</a>
+    <a href="https://github.com/HessamKaveh/video-action-recognition">Action recognition · UCF101</a>
+    <a href="https://github.com/HessamKaveh/pix2pix-image-translation">pix2pix · Facades</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">Python · PyTorch · ROS 2 · OpenCV · conformal prediction · explainable AI</footer>
+</body>
+</html>
