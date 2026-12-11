@@ -83,37 +83,42 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 </section>
 
 <section class="wrap">
-  <h2>Research questions</h2>
+  <h2>Tools and research questions</h2>
   <div class="grid">
-    <a class="card" href="https://github.com/HessamKaveh/pose-safety-margins">
+    <a class="card" href="https://github.com/HessamKaveh/sensoraug">
+      <div class="img"><img src="img/simclr-contrastive-learning.jpg" alt="Label efficiency and corruption robustness curves" loading="lazy"></div>
+      <div class="body"><h3>sensoraug: can a robot undo its camera’s blur and darkness without labels?</h3><p class="meta">DINOv2 · CLIP · camera corruptions · pip package</p>
+      <p class="ans">Frozen DINOv2 drops from 96 % to <b>33 %</b> under heavy motion blur. An adapter trained on ~1,000 unlabelled frames lifts camera-corruption accuracy from <b>78 to 88–89 %</b>, with the existing head unchanged.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/slowtrack">
+      <div class="img"><img src="img/slowtrack.jpg" alt="People tracked on MOT17" loading="lazy"></div>
+      <div class="body"><h3>slowtrack: can a robot track people when its detector runs at 3–6 Hz?</h3><p class="meta">SORT/BYTE · conformal margins · MOT17 · pip package</p>
+      <p class="ans">At 6 Hz it keeps identities better than stock SORT at 30 Hz (IDF1 <b>67.0 vs 63.3</b>). Margins that repair themselves online bring the hardest scene from 32 % to <b>88 %</b> coverage.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/posemargins">
       <div class="img"><img src="img/pose-safety-margins.jpg" alt="Conformal safety discs around human keypoints" loading="lazy"></div>
-      <div class="body"><h3>How close can a robot get to a person?</h3><p class="meta">Conformal prediction · human pose · COCO</p>
-      <p class="ans">Per-joint 90 % discs leave <b>half of all people</b> with a joint outside. A whole-body score restores the guarantee, but motion blur breaks it (52–86 % coverage).</p></div>
+      <div class="body"><h3>posemargins: how close can a robot get to a person?</h3><p class="meta">Conformal prediction · YOLO11 pose · COCO · pip package</p>
+      <p class="ans">A 90 % disc per joint leaves <b>45 % of people</b> with a joint outside. Whole-body discs restore 90 % (median 30 cm), but motion blur breaks the guarantee.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/riskmask">
+      <div class="img"><img src="img/segmentation-risk-control.jpg" alt="Risk-controlled segmentation masks" loading="lazy"></div>
+      <div class="body"><h3>riskmask: can a segmentation mask come with a guarantee?</h3><p class="meta">Conformal risk control · DeepLabV3 · VOC · pip package</p>
+      <p class="ans">Yes, on the data it was calibrated on. Size-aware calibration cuts small-object misses from <b>21 % to 9 %</b>; a pool of corruptions covers unseen ones, but not a new kind.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/teachable">
+      <div class="img"><img src="img/few-shot-open-set.jpg" alt="Open-set few-shot results" loading="lazy"></div>
+      <div class="body"><h3>teachable: can a robot taught a few objects say “I don’t know”?</h3><p class="meta">DINOv2 · conformal thresholds · CORe50 · pip package</p>
+      <p class="ans">DINOv2 and 5 images recognise <b>88 %</b> of taught objects in a new place. But <b>84 %</b> of similar untaught objects still get through.</p></div>
+    </a>
+    <a class="card" href="https://github.com/HessamKaveh/cad2scan">
+      <div class="img"><img src="img/3d-pointcloud-classification.jpg" alt="CAD point clouds vs simulated depth-camera scans" loading="lazy"></div>
+      <div class="body"><h3>cad2scan: does a point-cloud classifier survive a real depth camera?</h3><p class="meta">Depth-scan simulator · SUN RGB-D · pip package</p>
+      <p class="ans">On 14,197 real scans the ModelNet40 benchmark ranks models <b>in reverse</b>. Simulated scans add 10 points; metric size alone beats every CAD-trained network.</p></div>
     </a>
     <a class="card" href="https://github.com/HessamKaveh/caries-xai">
       <div class="img"><img src="img/caries-xai.jpg" alt="Saliency maps compared with expert caries outlines" loading="lazy"></div>
       <div class="body"><h3>Which explanations of a dental AI model can be trusted?</h3><p class="meta">Explainable AI · medical imaging · AlphaDent</p>
       <p class="ans">Integrated Gradients agrees best with expert lesion masks (<b>71 %</b> pointing game vs Grad-CAM 55 %). Random instead of per-patient splits inflate AUROC by 3 points.</p></div>
-    </a>
-    <a class="card" href="https://github.com/HessamKaveh/3d-pointcloud-classification">
-      <div class="img"><img src="img/3d-pointcloud-classification.jpg" alt="CAD point clouds vs simulated depth-camera scans" loading="lazy"></div>
-      <div class="body"><h3>Does a point-cloud classifier survive a real depth camera?</h3><p class="meta">PointNet · DGCNN · ModelNet40 vs simulated RGB-D</p>
-      <p class="ans">No: <b>92 % → 16 %</b> from CAD models to realistic scans. Training on simulated scans brings it back to 80 %.</p></div>
-    </a>
-    <a class="card" href="https://github.com/HessamKaveh/segmentation-risk-control">
-      <div class="img"><img src="img/segmentation-risk-control.jpg" alt="Risk-controlled segmentation masks" loading="lazy"></div>
-      <div class="body"><h3>Can a segmentation mask come with a guarantee?</h3><p class="meta">Conformal risk control · DeepLabV3 · PASCAL VOC</p>
-      <p class="ans">Yes on clean images (missed object pixels <b>28 % → 10 %</b>), but small objects stay under-covered and motion blur breaks it.</p></div>
-    </a>
-    <a class="card" href="https://github.com/HessamKaveh/few-shot-open-set">
-      <div class="img"><img src="img/few-shot-open-set.jpg" alt="Open-set few-shot results" loading="lazy"></div>
-      <div class="body"><h3>Can a few-shot classifier say “I don’t know”?</h3><p class="meta">Prototypical networks · open-set · CIFAR-100</p>
-      <p class="ans">Barely: keeping 95 % of taught objects, <b>at least 59 %</b> of never-taught objects are still accepted.</p></div>
-    </a>
-    <a class="card" href="https://github.com/HessamKaveh/simclr-contrastive-learning">
-      <div class="img"><img src="img/simclr-contrastive-learning.jpg" alt="Label efficiency and corruption robustness curves" loading="lazy"></div>
-      <div class="body"><h3>Does self-supervision make vision robust, or just label-efficient?</h3><p class="meta">SimCLR · CIFAR-10 · camera corruptions</p>
-      <p class="ans">Only label-efficient. Camera corruptions in the SimCLR augmentations match supervised robustness with <b>10× fewer labels</b>.</p></div>
     </a>
   </div>
 </section>
@@ -134,7 +139,7 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
   <p class="small" style="margin-top:0">Diabetes risk in NHANES, women vs men (Elastic Net, XGBoost, SHAP; R), and reproductions trained on real benchmarks:</p>
   <div class="repro">
     <a href="https://github.com/HessamKaveh/nhanes-sex-ml">NHANES diabetes · R</a>
-    <a href="https://github.com/HessamKaveh/object-tracking-sort">Multi-object tracking · MOT17</a>
+    <a href="https://github.com/HessamKaveh/slowtrack">Multi-object tracking · MOT17</a>
     <a href="https://github.com/HessamKaveh/optical-flow-estimation">Optical flow · FlyingChairs → KITTI</a>
     <a href="https://github.com/HessamKaveh/human-pose-estimation">Human pose · COCO</a>
     <a href="https://github.com/HessamKaveh/video-action-recognition">Action recognition · UCF101</a>
