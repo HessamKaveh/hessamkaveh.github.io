@@ -68,14 +68,14 @@ footer{padding:32px 0 48px;color:var(--muted);font-size:14px}
 <section class="wrap">
   <h2>Robotics</h2>
   <div class="feature">
-    <a href="https://github.com/HessamKaveh/6d-pose-screw-detection"><img src="img/6d-pose-screw-detection.jpg" alt="Detected screws with estimated 6D pose axes on RGB-D scenes" loading="lazy"></a>
+    <a href="https://github.com/HessamKaveh/screwpose"><img src="img/screwpose.jpg" alt="Screw axes and calibrated angle margins on a real MVTec Screws photo" loading="lazy"></a>
     <div>
-      <h3><a href="https://github.com/HessamKaveh/6d-pose-screw-detection">screwpose: model-free screw detection and 6D pose</a></h3>
-      <p>YOLO11 detection lifted to a full 6D pose from a registered depth map, with no CAD model and no scene-specific calibration. Built for bin-picking with a stereo camera.</p>
+      <h3><a href="https://github.com/HessamKaveh/screwpose">screwpose: does a screw detector trained on synthetic images work on real photos?</a></h3>
+      <p>Screw and nut detection, a training-free screw axis and head, and 6D pose from a registered depth map, now tested on 384 real MVTec Screws photos. Ten labelled real photos lift the synthetic-trained detector from 0.42 to 0.78 box mAP, and angle margins calibrated per clutter level tell a gripper how far the axis can be off.</p>
       <div class="stats">
-        <div><b>0.37 mm</b>median position error</div>
-        <div><b>96 %</b>within 5 mm / 5°</div>
-        <div><b>0.948</b>detection mAP@0.5</div>
+        <div><b>0.7°</b>median axis error on real screws</div>
+        <div><b>94 %</b>head direction right</div>
+        <div><b>0.37 mm</b>median position error (synthetic RGB-D)</div>
       </div>
       <p class="small">At IIT I also build ROS 2 perception for UR5e and UR15 arms with a ZED 2i camera: hand-eye calibration and screw detection and tracking.</p>
     </div>
